@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "FavoriteTemplate": {
+      "title": "FavoriteTemplate",
+      "description": "A template bookmarked by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "templateId": {
+          "type": "string",
+          "description": "Identifier of the favorited editing template."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "templateId", "createdAt"]
+    },
+    "RecentEdit": {
+      "title": "RecentEdit",
+      "description": "Metadata and editing parameters for an AI-transformed portrait saved privately on device.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "templateId": {
+          "type": "string",
+          "description": "Template identifier used for generation."
+        },
+        "templateName": {
+          "type": "string",
+          "description": "Display name of the template."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category label of the template."
+        },
+        "customPrompt": {
+          "type": "string",
+          "description": "Optional custom AI direction entered by the user."
+        },
+        "overlayText": {
+          "type": "string",
+          "description": "Optional poster text or name overlay."
+        },
+        "fontFamily": {
+          "type": "string",
+          "description": "Selected poster font identifier."
+        },
+        "textColorHex": {
+          "type": "string",
+          "description": "Hex color string for overlay text."
+        },
+        "backgroundEffect": {
+          "type": "string",
+          "description": "Selected atmospheric background effect preset."
+        },
+        "intensity": {
+          "type": "number",
+          "description": "Style intensity slider value from 0.0 to 1.0."
+        },
+        "brightness": {
+          "type": "number",
+          "description": "Brightness adjustment from -1.0 to 1.0."
+        },
+        "contrast": {
+          "type": "number",
+          "description": "Contrast adjustment from 0.5 to 2.0."
+        },
+        "saturation": {
+          "type": "number",
+          "description": "Saturation adjustment from 0.0 to 2.0."
+        },
+        "blur": {
+          "type": "number",
+          "description": "Backdrop softness blur from 0.0 to 20.0."
+        },
+        "aiSummary": {
+          "type": "string",
+          "description": "Short lighting and subject analysis returned by Gemini."
+        },
+        "localImagePath": {
+          "type": "string",
+          "description": "Private app-internal path to the generated HD image."
+        },
+        "originalImagePath": {
+          "type": "string",
+          "description": "Optional private app-internal path to the original selfie."
+        },
+        "liked": {
+          "type": "boolean",
+          "description": "Whether the user hearted this generated edit."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "templateId",
+        "templateName",
+        "category",
+        "customPrompt",
+        "overlayText",
+        "fontFamily",
+        "textColorHex",
+        "backgroundEffect",
+        "intensity",
+        "brightness",
+        "contrast",
+        "saturation",
+        "blur",
+        "localImagePath",
+        "liked",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomTemplate": {
+      "title": "CustomTemplate",
+      "description": "A user-authored Custom AI Style preset synced to their account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Short name of the custom style preset."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Custom AI transformation prompt."
+        },
+        "accentHex": {
+          "type": "string",
+          "description": "Hex accent color for the preset card."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "prompt", "accentHex", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/favorites/{templateId}": {
+      "schema": { "$ref": "#/entities/FavoriteTemplate" },
+      "description": "Per-user bookmarked editing templates."
+    },
+    "/users/{userId}/recentEdits/{editId}": {
+      "schema": { "$ref": "#/entities/RecentEdit" },
+      "description": "Per-user history of AI photo edits and slider adjustments."
+    },
+    "/users/{userId}/customTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/CustomTemplate" },
+      "description": "Per-user custom AI style templates."
+    }
+  }
+}

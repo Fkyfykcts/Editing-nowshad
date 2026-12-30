@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">nowshad</string>
+    <string name="app_tagline">AI Cinematic Studio</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_gallery">Templates</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_library">Library</string>
+    <string name="upload_photo">Upload Photo</string>
+    <string name="action_generate">Generate Edit</string>
+    <string name="action_save_hd">Save HD</string>
+    <string name="action_share">Share</string>
+    <string name="action_edit_again">Edit Again</string>
+    <string name="action_try_another">Try Another Template</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="search_templates_hint">Search 50+ cinematic styles…</string>
+    <string name="section_popular">Popular</string>
+    <string name="section_trending">Trending</string>
+    <string name="section_new">New Releases</string>
+    <string name="section_categories">Categories</string>
+    <string name="section_recent_edits">Recent Edits</string>
+</resources>

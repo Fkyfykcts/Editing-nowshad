@@ -1,0 +1,6 @@
+{
+  "name": "nowshad",
+  "description": "AI-powered cinematic photo editor with 50+ visual templates, face-preserving transformations, and pro editing controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
